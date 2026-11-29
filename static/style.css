@@ -439,3 +439,8 @@ th .copy-col {
 th .copy-col:hover, th .copy-col:focus-visible { opacity: 1; background: none; color: inherit; }
 th .copy-col:active { transform: none; }
 td:not(:has(input, select, textarea, button, a, label)) { cursor: copy; }
+
+/* 借還表最左側：整列複製成圖片的圖示 */
+.row-copy-head, td.row-copy { width: 44px; padding-left: 6px; padding-right: 6px; text-align: center; }
+.row-copy-btn { font-size: 18px; min-width: 36px; min-height: 36px; padding: 0; background: none; border: 1px solid currentColor; box-shadow: none; text-shadow: none; }
+.row-copy-btn:hover { background: none; }

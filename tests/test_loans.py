@@ -319,9 +319,12 @@ def test_each_loan_photo_has_a_copy_button(client, app):
 def test_loan_row_has_a_copy_to_clipboard_button(client, app):
     _create_loan(client, item="整列文字", counterpart="ERIC")
     html = client.get("/loans").get_data(as_text=True)
-    assert "data-copy-row" in html
+    assert "data-row-image" in html
     assert 'data-item="整列文字"' in html
     assert 'data-counterpart="ERIC"' in html
+    assert "data-copy-row" not in html
+    assert "複製到剪貼簿" not in html
+    assert '<form method="post" action="/loans/1/duplicate"' not in html
 
 
 def test_every_page_loads_the_table_copy_script(client, app):
