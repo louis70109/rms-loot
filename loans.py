@@ -154,6 +154,35 @@ def register_loans(app, get_db, known_names):
         db.execute("UPDATE loans SET archived = ? WHERE id = ?", (value, loan_id))
         db.commit()
 
+    @app.post("/loans/<int:loan_id>/duplicate")
+    def loan_duplicate(loan_id):
+        if not can_edit():
+            abort(403)
+        db = get_db()
+        row = db.execute("SELECT * FROM loans WHERE id = ?", (loan_id,)).fetchone()
+        if row is None:
+            abort(404)
+        cur = db.execute(
+            "INSERT INTO loans (direction, counterpart, item, quantity, loan_date, note, returned, returned_date, archived) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0)",
+            (row["direction"], row["counterpart"], row["item"], row["quantity"], row["loan_date"],
+             row["note"], row["returned"], row["returned_date"]))
+        new_id = cur.lastrowid
+        # 附圖也複製一份（另外存成新檔，刪掉其中一邊不會影響另一邊）
+        upload_dir.mkdir(parents=True, exist_ok=True)
+        copied = 0
+        for img in db.execute("SELECT filename FROM loan_images WHERE loan_id = ? ORDER BY id", (loan_id,)).fetchall():
+            src = upload_dir / img["filename"]
+            if not src.exists():
+                continue
+            name = f"{uuid.uuid4().hex}.jpg"
+            (upload_dir / name).write_bytes(src.read_bytes())
+            db.execute("INSERT INTO loan_images (loan_id, filename) VALUES (?, ?)", (new_id, name))
+            copied += 1
+        db.commit()
+        flash(f"借還紀錄複製成第 {new_id} 筆喵，附了 {copied} 張圖。", "ok")
+        return redirect(url_for("loans_list"))
+
     @app.post("/loans/<int:loan_id>/archive")
     def loan_archive(loan_id):
         set_archived(loan_id, 1)
