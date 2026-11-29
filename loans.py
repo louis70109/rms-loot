@@ -6,6 +6,7 @@
 - 權限：有開 Discord 登入時只有 owner 能新增、修改、刪除、上傳；成員只能看（由 password_gate 擋 POST）。
 """
 
+import time
 import uuid
 from datetime import date
 from pathlib import Path
@@ -13,6 +14,7 @@ from pathlib import Path
 from flask import abort, flash, redirect, render_template, request, send_from_directory, session, url_for
 
 from images import ImageRejected, compress_image
+from signing import UPLOAD_LINK_TTL, make_upload_signature
 from storage import storage_status
 
 MAX_FILES_PER_UPLOAD = 10
@@ -294,6 +296,17 @@ def register_loans(app, get_db, known_names):
         remove_files(names)
         flash("整筆刪光了喵，別哭給本喵看！", "ok")
         return redirect(url_for("loans_list"))
+
+    def signed_upload_url(filename):
+        exp = int(time.time()) + UPLOAD_LINK_TTL
+        sig = make_upload_signature(app.config["SECRET_KEY"], filename, exp)
+        url = url_for("uploaded_file", filename=filename, exp=exp, sig=sig, _external=True)
+        # 反向代理後面 request 看到的是 http，分享出去的網址要用 https
+        if url.startswith("http://") and not request.host.startswith(("127.0.0.1", "localhost")):
+            url = "https://" + url[len("http://"):]
+        return url
+
+    app.jinja_env.globals["signed_upload_url"] = signed_upload_url
 
     @app.get("/uploads/<path:filename>")
     def uploaded_file(filename):

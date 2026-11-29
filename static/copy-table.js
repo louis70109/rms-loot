@@ -35,7 +35,12 @@
       if (input.type === "checkbox") return input.checked ? "✓" : "";
       return (input.value || "").trim();
     }
-    return (td.textContent || "").replace(/\s+/g, " ").trim();
+    // 按鈕（例如「複製圖片」）不算文字；圖片就取它的網址
+    var clone = td.cloneNode(true);
+    Array.prototype.forEach.call(clone.querySelectorAll("button, img"), function (el) { el.remove(); });
+    var parts = [(clone.textContent || "").replace(/\s+/g, " ").trim()];
+    Array.prototype.forEach.call(td.querySelectorAll("img"), function (img) { var url = img.getAttribute("data-copy-url") || img.src; if (url) parts.push(url); });
+    return parts.filter(Boolean).join(" ");
   }
 
   var INTERACTIVE = "input, select, textarea, button, a, label, form";
