@@ -314,3 +314,8 @@ def test_each_loan_photo_has_a_copy_button(client, app):
     assert "data-copy-image" in listing
     assert "data-copy-image" in edit
     assert "image-copy.js" in listing
+
+
+def test_every_page_loads_the_table_copy_script(client, app):
+    for path in ("/runs", "/drops", "/loans", "/"):
+        assert "copy-table.js" in client.get(path).get_data(as_text=True), path

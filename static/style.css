@@ -429,3 +429,13 @@ dialog.lightbox .lightbox-close {
 
 /* 「複製圖片」按鈕：放在每張借還圖片的下面 */
 .copy-img { display: block; margin-top: 6px; font-size: 12px; padding: 6px 10px; min-height: 36px; }
+
+/* 表格：欄位標題旁的「⧉」整欄複製 */
+th .copy-col {
+  margin-left: 6px; padding: 0 5px; min-height: 0; font-size: 12px; line-height: 1.6;
+  background: none; color: inherit; border: 1px solid currentColor; border-radius: 0; box-shadow: none; text-shadow: none;
+  opacity: .75;
+}
+th .copy-col:hover, th .copy-col:focus-visible { opacity: 1; background: none; color: inherit; }
+th .copy-col:active { transform: none; }
+td:not(:has(input, select, textarea, button, a, label)) { cursor: copy; }
