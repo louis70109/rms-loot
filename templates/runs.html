@@ -38,6 +38,9 @@
           <td><input class="cell" name="note" value="{{ r.note }}" form="{{ f }}"></td>
           <td class="actions">
             <form method="post" action="{{ url_for('run_duplicate', run_id=r.id) }}"><button class="link">複製</button></form>
+            {% if not loop.first %}
+            <form method="post" action="{{ url_for('run_copy_above', run_id=r.id) }}" onsubmit="return confirm('真的要用上一列蓋掉第 {{ r.id }} 場？')"><button class="link">抄上一列</button></form>
+            {% endif %}
             <form method="post" action="{{ url_for('run_delete', run_id=r.id) }}" onsubmit="return confirm('喵！真的要刪第 {{ r.id }} 場？想清楚再按，本喵不幫你撿喵。')">
               <button class="link danger">刪除</button>
             </form>
