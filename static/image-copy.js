@@ -1,4 +1,4 @@
-// 複製圖片：點「複製圖片」會把這張圖放進剪貼簿（PNG），之後可以直接貼到聊天或文件裡。
+// 剪貼簿：「複製圖片」把圖片（PNG）放進剪貼簿；「複製到剪貼簿」把一列文字（Tab 分隔）放進剪貼簿。
 // 需要瀏覽器支援 Clipboard API（手機的 Safari / Chrome 大多支援，要是網站是 https）。
 (function () {
   // 底部的提示條（和表格存檔用的是同一個）
@@ -31,7 +31,37 @@
       });
   }
 
+  // 把一列文字（用 Tab 分隔）複製到剪貼簿，貼到試算表會自動分欄
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    // 舊瀏覽器：用隱藏的文字框加選取
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = document.execCommand && document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok ? Promise.resolve() : Promise.reject(new Error("copy failed"));
+  }
+
   document.addEventListener("click", function (e) {
+    var row = e.target.closest && e.target.closest("[data-copy-row]");
+    if (row) {
+      e.preventDefault();
+      var d = row.dataset;
+      var line = [d.direction, d.counterpart, d.item, d.quantity, d.date, d.status, d.note]
+        .map(function (v) { return (v || "").replace(/[\t\r\n]+/g, " "); })
+        .join("\t");
+      copyText(line)
+        .then(function () { say("已複製到剪貼簿", "ok"); })
+        .catch(function () { say("複製失敗，請再試一次", "error"); });
+      return;
+    }
     var btn = e.target.closest && e.target.closest("[data-copy-image]");
     if (!btn) return;
     e.preventDefault();
