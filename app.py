@@ -762,6 +762,20 @@ def create_app(db_path=None):
         flash(f"第 {run_id} 場複製成第 {new_id} 場喵，記得改要換的地方。", "ok")
         return redirect(url_for("runs"))
 
+    @app.post("/runs/<int:run_id>/copy-above")
+    def run_copy_above(run_id):
+        db = get_db()
+        if db.execute("SELECT 1 FROM runs WHERE id = ?", (run_id,)).fetchone() is None:
+            abort(404)
+        above = db.execute("SELECT * FROM runs WHERE id < ? ORDER BY id DESC LIMIT 1", (run_id,)).fetchone()
+        if above is None:
+            flash("上面沒有可以抄的列喵！", "error")
+            return redirect(url_for("runs"))
+        save_run(db, {c: above[c] for c in RUN_COLS}, run_id=run_id)
+        db.commit()
+        flash(f"第 {run_id} 場照第 {above['id']} 場抄好了喵。", "ok")
+        return redirect(url_for("runs"))
+
     @app.post("/runs/<int:run_id>/delete")
     def run_delete(run_id):
         db = get_db()
@@ -840,6 +854,20 @@ def create_app(db_path=None):
         db.commit()
         new_id = db.execute("SELECT last_insert_rowid()").fetchone()[0]
         flash(f"第 {drop_id} 件複製成第 {new_id} 件喵，記得改要換的地方。", "ok")
+        return redirect(url_for("drops"))
+
+    @app.post("/drops/<int:drop_id>/copy-above")
+    def drop_copy_above(drop_id):
+        db = get_db()
+        if db.execute("SELECT 1 FROM drops WHERE id = ?", (drop_id,)).fetchone() is None:
+            abort(404)
+        above = db.execute("SELECT * FROM drops WHERE id < ? ORDER BY id DESC LIMIT 1", (drop_id,)).fetchone()
+        if above is None:
+            flash("上面沒有可以抄的列喵！", "error")
+            return redirect(url_for("drops"))
+        save_drop(db, {c: above[c] for c in DROP_COLS}, drop_id=drop_id)
+        db.commit()
+        flash(f"第 {drop_id} 件照第 {above['id']} 件抄好了喵。", "ok")
         return redirect(url_for("drops"))
 
     @app.post("/drops/<int:drop_id>/delete")
