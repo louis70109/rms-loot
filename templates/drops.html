@@ -39,6 +39,7 @@
           </td>
           <td><input class="cell narrow" type="date" name="paid_date" value="{{ d.paid_date }}" form="{{ f }}"></td>
           <td class="actions">
+            <form method="post" action="{{ url_for('drop_duplicate', drop_id=d.id) }}"><button class="link">複製</button></form>
             <form method="post" action="{{ url_for('drop_delete', drop_id=d.id) }}" onsubmit="return confirm('喵！真的要刪「{{ d.item }}」？不准後悔喵！')">
               <button class="link danger">刪除</button>
             </form>

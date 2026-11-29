@@ -37,6 +37,7 @@
           {% endfor %}
           <td><input class="cell" name="note" value="{{ r.note }}" form="{{ f }}"></td>
           <td class="actions">
+            <form method="post" action="{{ url_for('run_duplicate', run_id=r.id) }}"><button class="link">複製</button></form>
             <form method="post" action="{{ url_for('run_delete', run_id=r.id) }}" onsubmit="return confirm('喵！真的要刪第 {{ r.id }} 場？想清楚再按，本喵不幫你撿喵。')">
               <button class="link danger">刪除</button>
             </form>
