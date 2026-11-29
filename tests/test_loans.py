@@ -314,3 +314,11 @@ def test_each_loan_photo_has_a_copy_button(client, app):
     assert "data-copy-image" in listing
     assert "data-copy-image" in edit
     assert "image-copy.js" in listing
+
+
+def test_loan_row_has_a_copy_to_clipboard_button(client, app):
+    _create_loan(client, item="整列文字", counterpart="ERIC")
+    html = client.get("/loans").get_data(as_text=True)
+    assert "data-copy-row" in html
+    assert 'data-item="整列文字"' in html
+    assert 'data-counterpart="ERIC"' in html
