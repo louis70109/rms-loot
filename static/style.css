@@ -16,6 +16,7 @@
   --blue: #2f6fd6;        /* 按鈕與標題列 */
   --blue-dark: #1d3f7a;
   --wood: #5b3a1a;
+  --label: #5b3a1a;
   --navy: #1f2a44;        /* NPC 對話框 */
   --sky-top: #7cc6f5; --sky-bottom: #cfeaff; --ground-top: #bfe6a8; --ground-bottom: #8fd17a;
   --field-bg: #fffdf4; --field-fg: #3d2a18;
@@ -40,6 +41,7 @@
     --blue: #3f7fe6;
     --blue-dark: #22407a;
     --wood: #3a2a18;
+    --label: #e8d9ae;
     --navy: #111833;
     --sky-top: #0b1230; --sky-bottom: #1a2446; --ground-top: #14321f; --ground-bottom: #1d4a2c;
     --field-bg: #fffdf4; --field-fg: #3d2a18;
@@ -63,6 +65,7 @@
   --blue: #3f7fe6;
   --blue-dark: #22407a;
   --wood: #3a2a18;
+  --label: #e8d9ae;
   --navy: #111833;
   --sky-top: #0b1230; --sky-bottom: #1a2446; --ground-top: #14321f; --ground-bottom: #1d4a2c;
   --field-bg: #fffdf4; --field-fg: #3d2a18;
@@ -94,7 +97,7 @@ h2 {
   text-shadow: 1px 1px 0 var(--blue-dark);
 }
 code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--panel); border: 2px solid var(--line-soft); padding: 0 4px; color: var(--fg); }
-legend { font: 700 12px/1 var(--sans); color: var(--wood); padding: 0 6px; }
+legend { font: 700 12px/1 var(--sans); color: var(--label); padding: 0 6px; }
 
 /* 頂部：木頭導覽列，當前頁籤是金色 */
 .topbar {
@@ -221,7 +224,7 @@ tr.has-error td { background: rgba(179, 38, 30, .15); }
 
 /* 表單：羊皮紙輸入框，聚焦時金色框 */
 form.form { display: flex; flex-direction: column; gap: 14px; max-width: 720px; }
-form.form label { display: flex; flex-direction: column; gap: 6px; font: 700 13px/1.2 var(--sans); color: var(--wood); }
+form.form label { display: flex; flex-direction: column; gap: 6px; font: 700 13px/1.2 var(--sans); color: var(--label); }
 form.form label.check { flex-direction: row; align-items: center; gap: 8px; color: var(--fg); font: 400 14px/1.4 var(--sans); }
 form.form label.align-end { align-self: end; }
 :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
@@ -238,7 +241,7 @@ fieldset { border: 3px solid var(--line-soft); padding: 14px; margin: 0; backgro
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .inline { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
-.inline label { display: flex; flex-direction: column; gap: 6px; font: 700 13px/1.2 var(--sans); color: var(--wood); }
+.inline label { display: flex; flex-direction: column; gap: 6px; font: 700 13px/1.2 var(--sans); color: var(--label); }
 .inline input { width: 140px; }
 
 /* 表格內的編輯格：平時無框，hover/focus 才出現底線 */
@@ -279,10 +282,10 @@ td.center input[type="checkbox"] { width: 18px; height: 18px; }
 .detail-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; background: var(--panel); border: 2px solid var(--line-soft); }
 .detail-table th, .detail-table td { padding: 6px 10px; border-bottom: 1px dotted var(--line-soft); text-align: left; }
 .detail-table tr.total td { border-top: 2px solid var(--line); border-bottom: 0; }
-.formula { font: 700 15px/1.5 var(--sans); margin: 8px 0 2px; color: var(--wood); }
+.formula { font: 700 15px/1.5 var(--sans); margin: 8px 0 2px; color: var(--label); }
 .formula-note { color: var(--muted); font-size: 12px; margin: 0 0 8px; }
 .pay-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 2px dotted var(--line); }
-.pay-form label { display: flex; flex-direction: column; gap: 6px; font: 700 13px/1 var(--sans); color: var(--wood); }
+.pay-form label { display: flex; flex-direction: column; gap: 6px; font: 700 13px/1 var(--sans); color: var(--label); }
 .pay-form input[type="date"] { width: auto; }
 .formula-cell { font: 13px/1.4 var(--sans); white-space: normal; }
 
@@ -318,13 +321,13 @@ td.center input[type="checkbox"] { width: 18px; height: 18px; }
   h2 { font-size: 13px; padding: 5px 10px; }
   .hint { font-size: 13px; }
 
-  .topbar { flex-direction: column; padding-top: env(safe-area-inset-top, 0px); }
-  .brand { border-right: 0; border-bottom: 2px solid #3a2410; padding: 10px 14px; font-size: 15px; }
-  .topbar nav { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .topbar { position: static; flex-wrap: wrap; padding-top: env(safe-area-inset-top, 0px); }
+  .brand { border-right: 0; flex: 1 1 auto; padding: 10px 14px; font-size: 15px; }
+  .topbar nav { flex: 1 1 100%; order: 5; border-top: 2px solid #3a2410; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .topbar nav::-webkit-scrollbar { display: none; }
   .topbar nav a { flex: 0 0 auto; min-height: 44px; padding: 12px 14px; font-size: 14px; }
-  .topbar .who { margin-left: 0; border-left: 0; border-top: 2px solid #3a2410; padding: 8px 14px; font-size: 13px; }
-  .topbar .logout { border-left: 2px solid #3a2410; min-height: 44px; padding: 10px 14px; font-size: 14px; }
+  .topbar .who { margin-left: 0; border-left: 0; padding: 8px 10px; font-size: 12px; }
+  .topbar .logout { border-left: 2px solid #3a2410; min-height: 40px; padding: 8px 12px; font-size: 13px; }
 
   .page-head { flex-direction: column; align-items: stretch; gap: 10px; }
   .page-head .btn { width: 100%; text-align: center; }
