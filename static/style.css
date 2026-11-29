@@ -426,3 +426,6 @@ dialog.lightbox .lightbox-close {
   padding: 10px 18px;
   font-size: 15px;
 }
+
+/* 「複製圖片」按鈕：放在每張借還圖片的下面 */
+.copy-img { display: block; margin-top: 6px; font-size: 12px; padding: 6px 10px; min-height: 36px; }

@@ -303,3 +303,14 @@ def test_loan_photos_open_in_page_with_a_close_button(client, app):
     assert "lightbox.js" in client.get("/loans").get_data(as_text=True)
     edit = client.get("/loans/1/edit").get_data(as_text=True)
     assert "data-lightbox" in edit
+
+
+def test_each_loan_photo_has_a_copy_button(client, app):
+    _create_loan(client, item="複製測試")
+    client.post("/loans/1/images", data={"files": [(BytesIO(_png()), "a.png")]},
+                content_type="multipart/form-data")
+    listing = client.get("/loans").get_data(as_text=True)
+    edit = client.get("/loans/1/edit").get_data(as_text=True)
+    assert "data-copy-image" in listing
+    assert "data-copy-image" in edit
+    assert "image-copy.js" in listing
