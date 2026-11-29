@@ -36,6 +36,9 @@
             {% if can_edit %}<a href="{{ url_for('loan_edit', loan_id=l.id) }}">{{ l.item }}</a>{% else %}{{ l.item }}{% endif %}
             {% if l.note %}<div class="muted">{{ l.note }}</div>{% endif %}
             {% if can_edit %}
+              <form method="post" action="{{ url_for('loan_duplicate', loan_id=l.id) }}" class="archive-form">
+                <button class="btn">複製</button>
+              </form>
               <form method="post" action="{{ url_for('loan_unarchive' if view == 'archived' else 'loan_archive', loan_id=l.id) }}" class="archive-form">
                 <input type="hidden" name="next" value="{{ url_for('loans_list', view=view) }}">
                 <button class="btn">{{ '取消封存' if view == 'archived' else '封存' }}</button>
