@@ -25,28 +25,28 @@
 <div class="table-wrap">
   <table class="grid">
     <thead>
-      <tr><th>方向</th><th>對象</th><th>裝備</th><th>數量</th><th>日期</th><th>狀態</th><th>圖片</th></tr>
+      <tr><th class="row-copy-head" aria-label="複製成圖片"></th><th>方向</th><th>對象</th><th>裝備</th><th>數量</th><th>日期</th><th>狀態</th><th>圖片</th></tr>
     </thead>
     <tbody>
       {% for l in loans %}
         <tr>
-          <td>{{ directions[l.direction] }}</td>
-          <td>{{ l.counterpart }}</td>
-          <td>
-            {% if can_edit %}<a href="{{ url_for('loan_edit', loan_id=l.id) }}">{{ l.item }}</a>{% else %}{{ l.item }}{% endif %}
-            {% if l.note %}<div class="muted">{{ l.note }}</div>{% endif %}
-            <button type="button" class="copy-img" data-copy-row
+          <td class="row-copy">
+            <button type="button" class="row-copy-btn" data-row-image
                     data-direction="{{ directions[l.direction] }}"
                     data-counterpart="{{ l.counterpart }}"
                     data-item="{{ l.item }}"
                     data-quantity="{{ l.quantity }}"
                     data-date="{{ l.loan_date }}"
                     data-status="{{ ('已歸還 ' ~ l.returned_date) if l.returned else '未歸還' }}"
-                    data-note="{{ l.note }}">複製到剪貼簿</button>
+                    data-note="{{ l.note }}"
+                    title="複製成圖片" aria-label="複製這一列成圖片">🖼</button>
+          </td>
+          <td>{{ directions[l.direction] }}</td>
+          <td>{{ l.counterpart }}</td>
+          <td>
+            {% if can_edit %}<a href="{{ url_for('loan_edit', loan_id=l.id) }}">{{ l.item }}</a>{% else %}{{ l.item }}{% endif %}
+            {% if l.note %}<div class="muted">{{ l.note }}</div>{% endif %}
             {% if can_edit %}
-              <form method="post" action="{{ url_for('loan_duplicate', loan_id=l.id) }}" class="archive-form">
-                <button class="btn">複製</button>
-              </form>
               <form method="post" action="{{ url_for('loan_unarchive' if view == 'archived' else 'loan_archive', loan_id=l.id) }}" class="archive-form">
                 <input type="hidden" name="next" value="{{ url_for('loans_list', view=view) }}">
                 <button class="btn">{{ '取消封存' if view == 'archived' else '封存' }}</button>
@@ -64,7 +64,7 @@
           </td>
         </tr>
       {% else %}
-        <tr><td colspan="7" class="muted">還沒有借還紀錄喵！是沒人借你，還是你不借人？ {% include '_cat_sleep.html' %}</td></tr>
+        <tr><td colspan="8" class="muted">還沒有借還紀錄喵！是沒人借你，還是你不借人？ {% include '_cat_sleep.html' %}</td></tr>
       {% endfor %}
     </tbody>
   </table>
