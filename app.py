@@ -750,6 +750,18 @@ def create_app(db_path=None):
         flash(f"本喵照第 {last['id']} 場抄了一份，變成第 {new_id} 場喵，直接在表格上改就好。", "ok")
         return redirect(url_for("runs"))
 
+    @app.post("/runs/<int:run_id>/duplicate")
+    def run_duplicate(run_id):
+        db = get_db()
+        row = db.execute("SELECT * FROM runs WHERE id = ?", (run_id,)).fetchone()
+        if row is None:
+            abort(404)
+        save_run(db, {c: row[c] for c in RUN_COLS})
+        db.commit()
+        new_id = db.execute("SELECT last_insert_rowid()").fetchone()[0]
+        flash(f"第 {run_id} 場複製成第 {new_id} 場喵，記得改要換的地方。", "ok")
+        return redirect(url_for("runs"))
+
     @app.post("/runs/<int:run_id>/delete")
     def run_delete(run_id):
         db = get_db()
@@ -816,6 +828,18 @@ def create_app(db_path=None):
         db = get_db()
         db.execute("UPDATE drops SET paid = 1 - paid WHERE id = ?", (drop_id,))
         db.commit()
+        return redirect(url_for("drops"))
+
+    @app.post("/drops/<int:drop_id>/duplicate")
+    def drop_duplicate(drop_id):
+        db = get_db()
+        row = db.execute("SELECT * FROM drops WHERE id = ?", (drop_id,)).fetchone()
+        if row is None:
+            abort(404)
+        save_drop(db, {c: row[c] for c in DROP_COLS})
+        db.commit()
+        new_id = db.execute("SELECT last_insert_rowid()").fetchone()[0]
+        flash(f"第 {drop_id} 件複製成第 {new_id} 件喵，記得改要換的地方。", "ok")
         return redirect(url_for("drops"))
 
     @app.post("/drops/<int:drop_id>/delete")
