@@ -39,7 +39,7 @@
     var clone = td.cloneNode(true);
     Array.prototype.forEach.call(clone.querySelectorAll("button, img"), function (el) { el.remove(); });
     var parts = [(clone.textContent || "").replace(/\s+/g, " ").trim()];
-    Array.prototype.forEach.call(td.querySelectorAll("img"), function (img) { if (img.src) parts.push(img.src); });
+    Array.prototype.forEach.call(td.querySelectorAll("img"), function (img) { var url = img.getAttribute("data-copy-url") || img.src; if (url) parts.push(url); });
     return parts.filter(Boolean).join(" ");
   }
 

@@ -27,6 +27,7 @@ import urllib.parse
 import urllib.request
 
 from loans import LOAN_SCHEMA, register_loans
+from signing import upload_link_is_valid
 from todo import TODO_SCHEMA, register_todo
 from storage import storage_status
 
@@ -499,6 +500,10 @@ def create_app(db_path=None):
     def password_gate():
         if request.path == "/healthz" or (request.path.startswith("/auth/") and app.config["DISCORD_ON"]):
             return None
+        if request.path.startswith("/uploads/") and upload_link_is_valid(
+                app.config["SECRET_KEY"], request.path[len("/uploads/"):],
+                request.args.get("exp"), request.args.get("sig")):
+            return None  # 分享用的簽章網址（未過期）不需要登入
         if app.config["DISCORD_ON"]:
             if request.path.startswith("/static/"):
                 return None
