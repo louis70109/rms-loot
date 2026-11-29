@@ -322,3 +322,8 @@ def test_loan_row_has_a_copy_to_clipboard_button(client, app):
     assert "data-copy-row" in html
     assert 'data-item="整列文字"' in html
     assert 'data-counterpart="ERIC"' in html
+
+
+def test_every_page_loads_the_table_copy_script(client, app):
+    for path in ("/runs", "/drops", "/loans", "/"):
+        assert "copy-table.js" in client.get(path).get_data(as_text=True), path
